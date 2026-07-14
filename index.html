@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>आदित्य शेती · अकोला · फळबाग · नकाशा + व्हॉट्सॲप</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 30% 10%, #1a2335, #0b0e17);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      color: #eef2f7;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(14, 20, 33, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+      padding: 2.8rem 2.5rem;
+      box-shadow: 0 40px 70px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 215, 140, 0.08);
+      border: 1px solid rgba(255, 215, 140, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 🌟 Animated background particles */
+    .container::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(2px 2px at 20% 30%, rgba(246, 178, 107, 0.08), transparent),
+                  radial-gradient(2px 2px at 40% 70%, rgba(246, 178, 107, 0.06), transparent),
+                  radial-gradient(2px 2px at 60% 20%, rgba(246, 178, 107, 0.07), transparent),
+                  radial-gradient(2px 2px at 80% 80%, rgba(246, 178, 107, 0.05), transparent);
+      background-size: 200px 200px;
+      animation: shimmer 20s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .container > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== PROFILE ===== */
+    .profile {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.8rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(246, 178, 107, 0.18);
+      animation: slideDown 0.8s ease-out;
+    }
+
+    @keyframes slideDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-photo {
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f6b26b, #f39c6d);
+      padding: 4px;
+      box-shadow: 0 12px 28px rgba(246, 178, 107, 0.35);
+      flex-shrink: 0;
+      transition: 0.3s;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 12px 28px rgba(246, 178, 107, 0.35); }
+      50% { box-shadow: 0 12px 50px rgba(246, 178, 107, 0.6); }
+    }
+
+    .profile-photo:hover { transform: scale(1.05) rotate(2deg); }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0f1629;
+      display: block;
+      background: #222d47;
+    }
+
+    .profile-info h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fadc9a, #fbb67c, #f6b26b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      animation: shimmerText 4s ease-in-out infinite;
+    }
+
+    @keyframes shimmerText {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .profile-info .tagline {
+      font-size: 1.2rem;
+      color: #bccce8;
+      margin-top: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .tagline i { color: #f6b26b; width: 1.6rem; }
+
+    .profile-badge {
+      background: #1c2540;
+      padding: 0.7rem 2rem;
+      border-radius: 80px;
+      border-left: 5px solid #f6b26b;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 500;
+      backdrop-filter: blur(2px);
+      animation: slideRight 0.8s ease-out;
+    }
+
+    @keyframes slideRight {
+      0% { opacity: 0; transform: translateX(30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .profile-badge i { color: #f6b26b; font-size: 1.4rem; }
+    .profile-badge span {
+      background: #2b3653;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      letter-spacing: 0.4px;
+      color: #dfe7f5;
+    }
+
+    /* section */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin: 2.5rem 0 1.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title i { color: #f6b26b; font-size: 2.2rem; }
+
+    /* ===== FRUIT GRID ===== */
+    .fruit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+      margin-top: 0.5rem;
+    }
+
+    .fruit-card {
+      background: rgba(20, 29, 47, 0.8);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 2.4rem;
+      padding: 1.8rem 1.2rem 1.8rem;
+      border: 1px solid #313f5c;
+      box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+      animation: floatUp 0.6s ease-out backwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 🌟 Glow effect on card */
+    .fruit-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(246, 178, 107, 0.03), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    .fruit-card:hover::after {
+      opacity: 1;
+    }
+
+    .fruit-card:nth-child(1) { animation-delay: 0.02s; }
+    .fruit-card:nth-child(2) { animation-delay: 0.08s; }
+    .fruit-card:nth-child(3) { animation-delay: 0.14s; }
+    .fruit-card:nth-child(4) { animation-delay: 0.20s; }
+    .fruit-card:nth-child(5) { animation-delay: 0.26s; }
+    .fruit-card:nth-child(6) { animation-delay: 0.32s; }
+    .fruit-card:nth-child(7) { animation-delay: 0.38s; }
+    .fruit-card:nth-child(8) { animation-delay: 0.44s; }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(35px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .fruit-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: #f6b26b;
+      box-shadow: 0 28px 48px -12px #000000cc, 0 0 0 2px #f6b26b40, 0 0 30px rgba(246, 178, 107, 0.1);
+      background: rgba(28, 39, 60, 0.9);
+    }
+
+    .fruit-card img {
+      width: 100%;
+      max-width: 190px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 2rem;
+      margin-bottom: 0.8rem;
+      border: 2px solid #35445f;
+      background: #1b243b;
+      transition: 0.4s;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.7);
+    }
+
+    .fruit-card img:hover {
+      border-color: #f6b26b;
+      transform: scale(1.04) rotate(-1deg);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+    }
+
+    .fruit-card h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #f6d365;
+      margin-bottom: 0.2rem;
+    }
+    .fruit-card .sub {
+      font-size: 0.9rem;
+      color: #a5b9d9;
+      letter-spacing: 0.3px;
+    }
+    .fruit-card .info-line {
+      font-size: 0.85rem;
+      color: #b6c9ec;
+      margin-top: 0.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.2rem 0.9rem;
+    }
+    .fruit-card .info-line i { color: #f6b26b; margin-right: 0.2rem; }
+
+    .badge {
+      background: #26304b;
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #d6b17e;
+      margin-top: 0.6rem;
+      border: 1px solid #3e4a68;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.3s;
+    }
+
+    .fruit-card:hover .badge {
+      background: #f6b26b30;
+      border-color: #f6b26b;
+      color: #f6d365;
+    }
+
+    /* ===== CROP GRID (हंगामी पीक) ===== */
+    .crop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .crop-card {
+      background: rgba(20, 29, 47, 0.7);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 1.5rem 1rem;
+      border: 1px solid #313f5c;
+      text-align: center;
+      transition: all 0.4s ease;
+      animation: floatUp 0.6s ease-out backwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .crop-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(246, 178, 107, 0.05), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .crop-card:hover::after {
+      left: 100%;
+    }
+
+    .crop-card:nth-child(1) { animation-delay: 0.02s; }
+    .crop-card:nth-child(2) { animation-delay: 0.08s; }
+    .crop-card:nth-child(3) { animation-delay: 0.14s; }
+    .crop-card:nth-child(4) { animation-delay: 0.20s; }
+    .crop-card:nth-child(5) { animation-delay: 0.26s; }
+    .crop-card:nth-child(6) { animation-delay: 0.32s; }
+    .crop-card:nth-child(7) { animation-delay: 0.38s; }
+
+    .crop-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: #f6b26b;
+      box-shadow: 0 20px 40px -12px #000000cc, 0 0 0 2px #f6b26b40;
+      background: rgba(28, 39, 60, 0.9);
+    }
+
+    .crop-card img {
+      width: 100%;
+      max-width: 140px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 1.5rem;
+      margin-bottom: 0.6rem;
+      border: 2px solid #35445f;
+      background: #1b243b;
+      transition: 0.4s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+    }
+    .crop-card img:hover { border-color: #f6b26b; transform: scale(1.06) rotate(-2deg); }
+
+    .crop-card h4 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #f6d365;
+      margin-bottom: 0.2rem;
+    }
+    .crop-card .crop-sub {
+      font-size: 0.8rem;
+      color: #a5b9d9;
+    }
+    .crop-card .crop-info {
+      font-size: 0.75rem;
+      color: #b6c9ec;
+      margin-top: 0.3rem;
+    }
+    .crop-card .crop-info i { color: #f6b26b; margin-right: 0.2rem; }
+
+    /* ===== EQUIPMENT RENTAL GRID (उद्योग समूह) ===== */
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 0.5rem;
+    }
+
+    .equipment-card {
+      background: rgba(20, 29, 47, 0.75);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.2rem;
+      border: 1px solid #313f5c;
+      text-align: center;
+      transition: all 0.4s ease;
+      animation: floatUp 0.6s ease-out backwards;
+      position: relative;
+    }
+
+    .equipment-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 2rem;
+      padding: 2px;
+      background: linear-gradient(135deg, transparent, rgba(246, 178, 107, 0.2), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .equipment-card:hover::before {
+      opacity: 1;
+    }
+
+    .equipment-card:nth-child(1) { animation-delay: 0.02s; }
+    .equipment-card:nth-child(2) { animation-delay: 0.08s; }
+    .equipment-card:nth-child(3) { animation-delay: 0.14s; }
+    .equipment-card:nth-child(4) { animation-delay: 0.20s; }
+
+    .equipment-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: #f6b26b;
+      box-shadow: 0 20px 40px -12px #000000cc, 0 0 0 2px #f6b26b40;
+      background: rgba(28, 39, 60, 0.9);
+    }
+
+    .equipment-card img {
+      width: 100%;
+      max-width: 160px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 1.5rem;
+      margin-bottom: 0.6rem;
+      border: 2px solid #35445f;
+      background: #1b243b;
+      transition: 0.4s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+    }
+    .equipment-card img:hover { border-color: #f6b26b; transform: scale(1.05) rotate(1deg); }
+
+    .equipment-card h4 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #f6d365;
+      margin-bottom: 0.2rem;
+    }
+    .equipment-card .eq-sub {
+      font-size: 0.85rem;
+      color: #a5b9d9;
+    }
+    .equipment-card .eq-info {
+      font-size: 0.8rem;
+      color: #b6c9ec;
+      margin-top: 0.3rem;
+      line-height: 1.6;
+    }
+    .equipment-card .eq-info i { color: #f6b26b; margin-right: 0.3rem; width: 1.2rem; }
+    .rent-badge {
+      display: inline-block;
+      background: #25D366;
+      color: #0f172b;
+      font-weight: 700;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      margin-top: 0.4rem;
+      letter-spacing: 0.5px;
+      transition: 0.3s;
+      animation: pulseBadge 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .equipment-card:hover .rent-badge {
+      background: #30e07a;
+      box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+    }
+
+    /* ===== MAP SECTION ===== */
+    .map-container {
+      margin: 1.8rem 0 2.2rem 0;
+      border-radius: 3rem;
+      overflow: hidden;
+      border: 2px solid #f6b26b50;
+      box-shadow: 0 20px 40px -12px #000000aa;
+      background: #0f1629;
+      transition: 0.4s;
+      position: relative;
+    }
+    .map-container:hover {
+      border-color: #f6b26b;
+      box-shadow: 0 25px 50px -12px #000000cc, 0 0 30px rgba(246, 178, 107, 0.05);
+      transform: scale(1.005);
+    }
+    .map-container iframe {
+      display: block;
+      width: 100%;
+      height: 280px;
+      border: 0;
+      filter: brightness(0.9) contrast(1.1);
+      transition: 0.4s;
+    }
+    .map-container:hover iframe {
+      filter: brightness(1) contrast(1.15);
+    }
+    .map-label {
+      position: absolute;
+      bottom: 14px;
+      left: 20px;
+      background: #1c2540dd;
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1.5rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      border-left: 4px solid #f6b26b;
+      color: #d6dff0;
+      pointer-events: none;
+    }
+    .map-label i { color: #f6b26b; margin-right: 8px; }
+
+    /* ===== WHATSAPP MAIN BUTTON ===== */
+    .whatsapp-booking {
+      margin: 2rem 0 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+    .whatsapp-main-btn {
+      background: #25D366;
+      color: #0f172b;
+      border: none;
+      padding: 1rem 3.5rem;
+      border-radius: 80px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 15px 35px -8px #25d36655;
+      border-bottom: 6px solid #1a8f4b;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      animation: pulseGlowBtn 2.5s infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .whatsapp-main-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.1), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .whatsapp-main-btn:hover::after {
+      opacity: 1;
+    }
+
+    .whatsapp-main-btn i {
+      font-size: 2.2rem;
+      transition: 0.3s;
+    }
+
+    .whatsapp-main-btn:hover i {
+      transform: scale(1.2) rotate(-5deg);
+    }
+
+    .whatsapp-main-btn:hover {
+      background: #30e07a;
+      transform: scale(0.97) translateY(-2px);
+      box-shadow: 0 8px 25px -4px #25d366aa, 0 0 50px rgba(37, 211, 102, 0.15);
+    }
+
+    @keyframes pulseGlowBtn {
+      0% { box-shadow: 0 0 0 0 #25d36666; }
+      70% { box-shadow: 0 0 0 20px #25d36600; }
+      100% { box-shadow: 0 0 0 0 #25d36600; }
+    }
+
+    /* ===== SKILLS ===== */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.2rem;
+      margin: 1.5rem 0 2.2rem 0;
+      background: #101826;
+      padding: 2rem 2rem;
+      border-radius: 3rem;
+      border: 1px solid #293550;
+      animation: fadeInUp 0.8s ease-out;
+    }
+    .skill-item {
+      flex: 1 0 140px;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: 0.3s;
+      padding: 0.5rem 0.8rem;
+      border-radius: 1rem;
+    }
+
+    .skill-item:hover {
+      background: rgba(246, 178, 107, 0.05);
+      transform: translateX(5px);
+    }
+
+    .skill-item i {
+      font-size: 1.8rem;
+      width: 2.8rem;
+      color: #f6b26b;
+      transition: 0.3s;
+    }
+
+    .skill-item:hover i {
+      transform: scale(1.15) rotate(-5deg);
+    }
+
+    .skill-item .info strong { font-weight: 600; }
+    .skill-item .info small { color: #96a9c9; font-size: 0.8rem; }
+
+    /* ===== CONTACT ===== */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #293550;
+    }
+    .contact-card {
+      background: #101826;
+      border-radius: 2.5rem;
+      padding: 1.5rem 2.2rem;
+      flex: 2 1 300px;
+      border: 1px solid #2f3a52;
+      transition: 0.3s;
+    }
+
+    .contact-card:hover {
+      border-color: #f6b26b50;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    }
+
+    .contact-card p {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin: 0.5rem 0;
+      color: #ccdbf5;
+      transition: 0.3s;
+    }
+
+    .contact-card p:hover {
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .contact-card i { width: 1.8rem; color: #f6b26b; font-size: 1.3rem; }
+    .contact-card a {
+      color: #f0e6d3;
+      text-decoration: none;
+      border-bottom: 1px dashed #f6b26b55;
+      transition: 0.3s;
+    }
+    .contact-card a:hover { color: #f6b26b; border-bottom: 1px solid #f6b26b; }
+
+    .quote-block {
+      flex: 1 1 200px;
+      background: #1b2338;
+      border-radius: 2.5rem;
+      padding: 1.8rem 2rem;
+      border-left: 6px solid #f6b26b;
+      font-style: italic;
+      font-weight: 300;
+      color: #d3def5;
+      font-size: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .quote-block:hover {
+      border-left-color: #fadc9a;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    }
+
+    .quote-block i { color: #f6b26b; margin-right: 0.4rem; }
+
+    .footer-note {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6c7d9e;
+      border-top: 1px solid #20283e;
+      padding-top: 2rem;
+      letter-spacing: 1px;
+    }
+    .footer-note i { color: #f6b26b; margin: 0 0.3rem; transition: 0.3s; }
+    .footer-note i:hover { transform: scale(1.2); color: #fadc9a; }
+
+    /* ===== POPUP OVERLAY ===== */
+    .pop-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 999;
+      padding: 1.5rem;
+    }
+    .pop-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .pop-card {
+      background: linear-gradient(145deg, #1a243f, #0f172b);
+      border-radius: 3.5rem;
+      max-width: 500px;
+      width: 100%;
+      padding: 2.8rem 2.5rem 2.2rem;
+      box-shadow: 0 60px 100px -20px #000000ee, 0 0 0 2px #f6b26b30;
+      transform: scale(0.85) translateY(25px);
+      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3), opacity 0.25s;
+      opacity: 0;
+      border: 1px solid #f6b26b50;
+      position: relative;
+    }
+    .pop-overlay.active .pop-card {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .pop-card h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #f6d365;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px dashed #f6b26b60;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .pop-card .pop-sub {
+      font-size: 1.1rem;
+      background: #283451;
+      padding: 0.3rem 1.8rem;
+      border-radius: 60px;
+      display: inline-block;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #d6c8b0;
+    }
+    .pop-detail {
+      font-size: 1rem;
+      line-height: 2;
+      background: #0f172b80;
+      padding: 1.2rem 1.5rem;
+      border-radius: 2rem;
+      backdrop-filter: blur(2px);
+      margin: 1rem 0 1.8rem;
+      border: 1px solid #3f4d70;
+    }
+    .pop-detail i { width: 2rem; color: #f6b26b; }
+    .pop-close {
+      background: #f6b26b;
+      border: none;
+      color: #0f172b;
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding: 0.6rem 2.4rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 6px 0 #a5723e;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pop-close:hover {
+      background: #fcc084;
+      transform: scale(0.96);
+      box-shadow: 0 4px 0 #a5723e;
+    }
+    .pop-close i { color: #1f1f2e; }
+
+    @media (max-width: 700px) {
+      .container { padding: 1.5rem 1rem; }
+      .profile { flex-direction: column; align-items: start; }
+      .profile-info h1 { font-size: 2.4rem; }
+      .profile-badge { width: 100%; justify-content: center; }
+      .fruit-grid { grid-template-columns: 1fr 1fr; }
+      .crop-grid { grid-template-columns: 1fr 1fr; }
+      .equipment-grid { grid-template-columns: 1fr 1fr; }
+      .map-container iframe { height: 200px; }
+      .whatsapp-main-btn { font-size: 1.2rem; padding: 0.8rem 2rem; }
+    }
+    @media (max-width: 500px) {
+      .fruit-grid { grid-template-columns: 1fr; }
+      .crop-grid { grid-template-columns: 1fr; }
+      .equipment-grid { grid-template-columns: 1fr; }
+      .pop-card { padding: 1.8rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== PROFILE ===== -->
+  <div class="profile">
+    <div class="profile-left">
+      <div class="profile-photo">
+        <img src="farm.jpg" alt="आदित्य शेती">
+      </div>
+      <div class="profile-info">
+        <h1> आदित्य शेती फार्म · अकोला </h1>
+        <div class="tagline">
+          <i class="fas fa-map-pin"></i> अकोला, महाराष्ट्र
+          <span style="margin-left: 0.8rem; background: #1f2844; padding: 0.1rem 1.2rem; border-radius: 40px; font-size: 0.9rem;">
+            <i class="fas fa-seedling"></i> 
+          </span>
+        </div>
+        <div style="margin-top: 0.5rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <span style="background: #1f2844; padding: 0.2rem 1.4rem; border-radius: 40px; font-size: 0.8rem; border:1px solid #3f4b69;"><i class="fas fa-tractor"></i> शेती</span>
+          <span style="background: #1f2844; padding: 0.2rem 1.4rem; border-radius: 40px; font-size: 0.8rem; border:1px solid #3f4b69;"><i class="fas fa-apple-alt"></i> फळबाग</span>
+        </div>
+      </div>
+    </div>
+    <div class="profile-badge">
+      <i class="fas fa-certificate"></i>
+      <i class="fas fa-arrow-right" style="font-size: 0.9rem;"></i>
+      <span style="background: #f6b26b20; color: #f6b26b;">✦ फळे ✦</span>
+    </div>
+  </div>
+
+  <!-- ===== FRUIT GRID ===== -->
+  <div class="section-title">
+    <i class="fas fa-apple-whole"></i>
+    <span> फळांची माहिती</span>
+    <span style="font-size: 0.8rem; background: #1c253d; padding: 0.2rem 1.2rem; border-radius: 40px; margin-left: 1rem; font-weight: 400;">
+      <i class="fas fa-leaf"></i> ८ प्रकार
+    </span>
+  </div>
+
+  <div class="fruit-grid" id="fruitGrid">
+    <!-- 1 - ॲपल बेर -->
+    <div class="fruit-card" data-name="ॲपल बेर" data-emoji="🍏" data-sub="Apple · हिमाचल" data-water="चिकणमाती, निचरा चांगला" data-humidity="सनी, उष्ण हवामान" data-season="ऑक्टोबर - फेब्रुवारी" data-hangami="शरद ऋतू - हिवाळा">
+      <img src="apple ber.jpg" alt="ॲपल बेर">
+      <h3>🍏 ॲपल बेर</h3>
+      <div class="sub">Apple · हिमाचल</div>
+      <div class="info-line"><i class="fas fa-tint"></i>  माती: चिकणमाती  <i class="fas fa-sun"></i>  सूर्य: भरपूर</div>
+      <div class="badge"><i class="fas fa-calendar-alt"></i>  हंगाम: ऑक्टोबर-फेब्रुवारी</div>
+    </div>
+    <!-- 2 - केळी -->
+    <div class="fruit-card" data-name="केळी" data-emoji="🍌" data-sub="Banana · बेसन" data-water="मध्यम, नियमित" data-humidity="उष्ण आर्द्र" data-season="सर्व वर्ष" data-hangami="सर्व हंगाम">
+      <img src="banana.jpg" alt="केळी">
+      <h3>🍌 केळी</h3>
+      <div class="sub">Banana</div>
+      <div class="info-line"><i class="fas fa-tint"></i>  पाणी: मध्यम  <i class="fas fa-temperature-high"></i>  उष्ण</div>
+      <div class="badge"><i class="fas fa-calendar-alt"></i>  हंगाम: सर्व वर्ष</div>
+    </div>
+    <!-- 3 - उस -->
+    <div class="fruit-card" data-name="उस" data-emoji="🌾" data-sub="Sugarcane · CO-86032" data-water="भरपूर, ठिबक" data-humidity="काळी जमीन, २५-३५°C" data-season="नोव्हेंबर - मार्च" data-hangami="हिवाळा - उन्हाळा">
+      <img src="sugercan.jpg" alt="उस">
+      <h3>🌾 उस</h3>
+      <div class="sub">Sugarcane · CO-86032</div>
+      <div class="info-line"><i class="fas fa-tint"></i>  सिंचन: भरपूर  <i class="fas fa-leaf"></i>  जमीन: काळी</div>
+      <div class="badge"><i class="fas fa-calendar-alt"></i>  हंगाम: नोव्हेंबर-मार्च</div>
+    </div>
+    <!-- 4 - चिकू -->
+    <div class="fruit-card" data-name="चिकू" data-emoji="🟤" data-sub="Sapodilla · कलमी" data-water="वालुकामय, कमी पाणी" data-humidity="८०-१२० सेमी पाऊस" data-season="जानेवारी - एप्रिल" data-hangami="हिवाळा - उन्हाळा">
+      <img src="chikoo.jpg" alt="चिकू">
+      <h3>🟤 चिकू</h3>
+      <div class="sub">Sapodilla · कलमी</div>
+      <div class="info-line"><i class="fas fa-tint"></i>  माती: वालुकामय  <i class="fas fa-cloud-rain"></i>  पाऊस: ८०-१२०</div>
+      <div class="badge"><i class="fas fa-calendar-alt"></i>  हंगाम: जानेवारी-एप्रिल</div>
+    </div>
+    <!-- 5 - आंबा -->
+    <div class="fruit-card" data-name="आंबा" data-emoji="🥭" data-sub="Mango · हापूस" data-water="दोमट, निचरा" data-humidity="२४-३०°C, उष्ण" data-season="मार्च - जून" data-hangami="उन्हाळा - पावसाळा">
+      <img src="mango.jpg" alt="आंबा">
+      <h3>🥭 आंबा</h3>
+      <div class="sub">Mango · हापूस</div>
+      <div class="info-line"><i class="fas fa-tint"></i>  जमीन: दोमट  <i class="fas fa-sun"></i>  उष्णता: २४-३०°C</div>
+      <div class="badge"><i class="fas fa-calendar-alt"></i>  हंगाम: मार्च-जून</div>
+    </div>
+    <!-- 6 - नारळ -->
+    <div class="fruit-card" data-name="नारळ" data-emoji="🥥" data-sub="Coconut · टॉल" data-water="नियमित, भरपूर" data-humidity="उच्च आर्द्रता, २७-३२°C" data-season="सर्व वर्ष" data-hangami="सर्व हंगाम">
+      <img src="coconut.jpg" alt="नारळ">
+      <h3>🥥 नारळ</h3>
+      <div class="sub">Coconut · टॉल</div>
+      <div class="info-line"><i class="fas fa-tint"></i>  सिंचन: नियमित  <i class="fas fa-water"></i>  आर्द्रता: उच्च</div>
+      <div class="badge"><i class="fas fa-calendar-alt"></i>  हंगाम: सर्व वर्ष</div>
+    </div>
+    <!-- 7 - पेरू -->
+    <div class="fruit-card" data-name="पेरू" data-emoji="🍈" data-sub="Guava · लखनऊ" data-water="वालुकामय, मध्यम" data-humidity="७५-१०० सेमी पाऊस" data-season="ऑगस्ट - नोव्हेंबर" data-hangami="पावसाळा - हिवाळा">
+      <img src="guava.jpg" alt="पेरू">
+      <h3>🍈 पेरू</h3>
+      <div class="sub">Guava · लखनऊ</div>
+      <div class="info-line"><i class="fas fa-tint"></i>  माती: वालुकामय  <i class="fas fa-cloud-rain"></i>  पाऊस: ७५-१००</div>
+      <div class="badge"><i class="fas fa-calendar-alt"></i>  हंगाम: ऑगस्ट-नोव्हेंबर</div>
+    </div>
+    <!-- 8 - डाळिंब -->
+    <div class="fruit-card" data-name="डाळिंब" data-emoji="🔴" data-sub="Lemon · काश्मीर" data-water="वालुकामय, मध्यम" data-humidity="७५-१०० सेमी" data-season="ऑगस्ट - नोव्हेंबर" data-hangami="पावसाळा - हिवाळा">
+      <img src="dalimb.jpg" alt="डाळिंब">
+      <h3>🔴 डाळिंब</h3>
+      <div class="sub">Lemon · काश्मीर</div>
+      <div class="info-line"><i class="fas fa-tint"></i>  माती: वालुकामय  <i class="fas fa-cloud-rain"></i>  पाऊस: ७५-१००</div>
+      <div class="badge"><i class="fas fa-calendar-alt"></i>  हंगाम: ऑगस्ट-नोव्हेंबर</div>
+    </div>
+  </div>
+
+  <!-- ===== SEASONAL CROPS SECTION (हंगामी पीक) ===== -->
+  <div class="section-title" style="margin-top: 3rem;">
+    <i class="fas fa-seedling"></i>
+    <span>हंगामी पीक · खरीप / रब्बी</span>
+    <span style="font-size: 0.8rem; background: #1c253d; padding: 0.2rem 1.2rem; border-radius: 40px; margin-left: 1rem; font-weight: 400;">
+      <i class="fas fa-leaf"></i> ७ प्रकार
+    </span>
+  </div>
+
+  <div class="crop-grid">
+    <!-- ज्वारी -->
+    <div class="crop-card">
+      <img src="jwari.jpg" alt="ज्वारी">
+      <h4>🌾 ज्वारी</h4>
+      <div class="crop-sub">Sorghum · खरीप</div>
+      <div class="crop-info"><i class="fas fa-tint"></i> काळी जमीन, ४५-६० सेंमी</div>
+    </div>
+    <!-- बाजरी -->
+    <div class="crop-card">
+      <img src="bajri.jpg" alt="बाजरी">
+      <h4>🌾 बाजरी</h4>
+      <div class="crop-sub">Pearl Millet · खरीप</div>
+      <div class="crop-info"><i class="fas fa-tint"></i> वालुकामय, ३५-५० सेंमी</div>
+    </div>
+    <!-- मका -->
+    <div class="crop-card">
+      <img src="maka.jpg" alt="मका">
+      <h4>🌽 मका</h4>
+      <div class="crop-sub">Maize · खरीप</div>
+      <div class="crop-info"><i class="fas fa-tint"></i> दोमट, ५०-७५ सेंमी</div>
+    </div>
+    <!-- गहू -->
+    <div class="crop-card">
+      <img src="gahu.jpg" alt="गहू">
+      <h4>🌾 गहू</h4>
+      <div class="crop-sub">Wheat · रब्बी</div>
+      <div class="crop-info"><i class="fas fa-tint"></i> चिकणमाती, ४०-६० सेंमी</div>
+    </div>
+    <!-- कापूस -->
+    <div class="crop-card">
+      <img src="kapus.jpg" alt="कापूस">
+      <h4>🌿 कापूस</h4>
+      <div class="crop-sub">Cotton · खरीप</div>
+      <div class="crop-info"><i class="fas fa-tint"></i> काळी जमीन, ५०-७० सेंमी</div>
+    </div>
+    <!-- उडीद -->
+    <div class="crop-card">
+      <img src="udid.jpg" alt="उडीद">
+      <h4>🫘 उडीद</h4>
+      <div class="crop-sub">Black Gram · खरीप</div>
+      <div class="crop-info"><i class="fas fa-tint"></i> वालुकामय, ३०-४५ सेंमी</div>
+    </div>
+    <!-- तूर -->
+    <div class="crop-card">
+      <img src="turi.jpg" alt="तूर">
+      <h4>🫘 तूर</h4>
+      <div class="crop-sub">Pigeon Pea · खरीप</div>
+      <div class="crop-info"><i class="fas fa-tint"></i> दोमट, ४०-६० सेंमी</div>
+    </div>
+  </div>
+
+  <!-- ===== EQUIPMENT RENTAL SECTION (उद्योग समूह) ===== -->
+  <div class="section-title" style="margin-top: 3rem;">
+    <i class="fas fa-industry"></i>
+    <span>उद्योग समूह · भाडेतत्त्वावर साधने</span>
+    <span style="font-size: 0.8rem; background: #1c253d; padding: 0.2rem 1.2rem; border-radius: 40px; margin-left: 1rem; font-weight: 400;">
+      <i class="fas fa-tools"></i> ४ प्रकार
+    </span>
+  </div>
+
+  <div class="equipment-grid">
+    <!-- ट्रॅक्टर -->
+    <div class="equipment-card">
+      <img src="tractor.jpg" alt="ट्रॅक्टर">
+      <h4>🚜 ट्रॅक्टर</h4>
+      <div class="eq-sub">Mahindra · ५०HP</div>
+      <div class="eq-info">
+        <i class="fas fa-calendar-alt"></i> दररोज उपलब्ध<br>
+        <i class="fas fa-rupee-sign"></i> ₹१२००/तास
+      </div>
+      <span class="rent-badge"><i class="fas fa-check-circle"></i> भाड्याने उपलब्ध</span>
+    </div>
+    <!-- नांगर -->
+    <div class="equipment-card">
+      <img src="nanger.jpg" alt="नांगर">
+      <h4>🔧 नांगर</h4>
+      <div class="eq-sub">फिरती नांगर</div>
+      <div class="eq-info">
+        <i class="fas fa-calendar-alt"></i> दररोज उपलब्ध<br>
+        <i class="fas fa-rupee-sign"></i> ₹५००/तास
+      </div>
+      <span class="rent-badge"><i class="fas fa-check-circle"></i> भाड्याने उपलब्ध</span>
+    </div>
+    <!-- टेलर -->
+    <div class="equipment-card">
+      <img src="tailor.jpg" alt="टेलर">
+      <h4>⚙️ टेलर</h4>
+      <div class="eq-sub">ट्रेलर · ५ टन</div>
+      <div class="eq-info">
+        <i class="fas fa-calendar-alt"></i> दररोज उपलब्ध<br>
+        <i class="fas fa-rupee-sign"></i> ₹८००/तास
+      </div>
+      <span class="rent-badge"><i class="fas fa-check-circle"></i> भाड्याने उपलब्ध</span>
+    </div>
+    <!-- टँकर -->
+    <div class="equipment-card">
+      <img src="tanker.jpg" alt="टँकर">
+      <h4>💧 टँकर</h4>
+      <div class="eq-sub">पाणी टँकर · ५००० ली</div>
+      <div class="eq-info">
+        <i class="fas fa-calendar-alt"></i> दररोज उपलब्ध<br>
+        <i class="fas fa-rupee-sign"></i> ₹१५००/तास
+      </div>
+      <span class="rent-badge"><i class="fas fa-check-circle"></i> भाड्याने उपलब्ध</span>
+    </div>
+  </div>
+
+  <!-- ===== WHATSAPP CONTACT NOW BUTTON ===== -->
+  <div class="whatsapp-booking">
+    <a href="https://wa.me/917028128693?text=मला%20फळबाग%20मधील%20फळे%20बुक%20करायची%20आहेत.%20कृपया%20माहिती%20द्या." target="_blank" class="whatsapp-main-btn">
+      <i class="fab fa-whatsapp"></i> संपर्क करा · व्हॉट्सॲप
+    </a>
+  </div>
+
+  <!-- ===== SKILLS ===== -->
+  <div class="section-title" style="margin-top: 2rem;">
+    <i class="fas fa-tractor"></i>
+    <span>शेती · तंत्र & साधने</span>
+  </div>
+  <div class="skills-wrap">
+    <div class="skill-item"><i class="fas fa-apple-alt"></i><div class="info"><strong>फळबाग व्यवस्थापन</strong><small>सेंद्रिय शेती</small></div></div>
+    <div class="skill-item"><i class="fas fa-seedling"></i><div class="info"><strong>कलमी रोपे</strong><small>उत्तम गुणवत्ता</small></div></div>
+    <div class="skill-item"><i class="fas fa-water"></i><div class="info"><strong>ठिबक सिंचन</strong><small>पाणी बचत</small></div></div>
+    <div class="skill-item"><i class="fas fa-cloud-sun"></i><div class="info"><strong>हवामान विश्लेषण</strong><small>स्थानिक अंदाज</small></div></div>
+    <div class="skill-item"><i class="fas fa-truck"></i><div class="info"><strong>बाजार पुरवठा</strong><small>थेट विक्री</small></div></div>
+  </div>
+  <!-- ===== CONTACT ===== -->
+  <div class="contact-row">
+    <div class="contact-card">
+      <p><i class="fas fa-user"></i> <span><strong>आदित्य शेती  फार्म</strong> · अकोला, MH</span></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:adityagavhane986@gmail.com">adityagavhane986@gmail.com</a></p>
+      <p><i class="fas fa-phone-alt"></i> <span>+91 7028128693</span></p>
+      <p><i class="fas fa-globe"></i> <a href="#">mala-farm.in</a></p>
+      <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #b0c4e5;"><i class="fas fa-location-dot"></i> Akola vasud, अकोला · फळबाग</p>
+    </div>
+    <div class="quote-block">
+      <i class="fas fa-quote-left"></i> 
+      <span style="font-weight: 400;">" — निसर्ग आणि तंत्राचा संगम. <br> अकोल्यातून जगाला फळे."</span>
+      <div style="margin-top: 0.8rem; font-style: normal; font-size: 0.8rem; color: #b6c9ec;">
+        <i class="fas fa-circle-check" style="color: #f6b26b;"></i>  शेती · २०२६
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fab fa-github"></i> <i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i> 
+    <span style="margin: 0 0.5rem;">|</span> 
+    <i class="fas fa-crown" style="color: #f6b26b;"></i> 
+    आदित्य शेती · अकोला ·  
+    <span style="margin: 0 0.5rem;">|</span> 
+    <i class="fas fa-code"></i> with <i class="fas fa-heart" style="color: #f6b26b;"></i>
+  </div>
+</div>
+
+<!-- ===== POPUP OVERLAY ===== -->
+<div class="pop-overlay" id="popOverlay">
+  <div class="pop-card" id="popCard">
+    <h2 id="popEmojiName">🥥 नारळ</h2>
+    <div class="pop-sub" id="popSub">Coconut · टॉल</div>
+    <div class="pop-detail" id="popDetail">
+      <i class="fas fa-tint"></i> माती / सिंचन: <span id="popWater">—</span><br>
+      <i class="fas fa-water"></i> आर्द्रता / हवामान: <span id="popHumidity">—</span><br>
+      <i class="fas fa-calendar-alt"></i>  हंगाम: <span id="popSeason">—</span><br>
+      <i class="fas fa-leaf" style="margin-top:0.2rem;"></i>  हंगामी पीक: <span id="popHangami">—</span>
+    </div>
+    <button class="pop-close" id="popCloseBtn"><i class="fas fa-times-circle"></i> बंद करा</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const overlay = document.getElementById('popOverlay');
+    const popEmojiName = document.getElementById('popEmojiName');
+    const popSub = document.getElementById('popSub');
+    const popWater = document.getElementById('popWater');
+    const popHumidity = document.getElementById('popHumidity');
+    const popSeason = document.getElementById('popSeason');
+    const popHangami = document.getElementById('popHangami');
+    const closeBtn = document.getElementById('popCloseBtn');
+
+    const cards = document.querySelectorAll('.fruit-card');
+
+    function openPopup(card) {
+      const name = card.dataset.name || 'फळ';
+      const emoji = card.dataset.emoji || '🍎';
+      const sub = card.dataset.sub || '';
+      const water = card.dataset.water || '—';
+      const humidity = card.dataset.humidity || '—';
+      const season = card.dataset.season || '—';
+      const hangami = card.dataset.hangami || '—';
+
+      popEmojiName.innerHTML = `${emoji} ${name}`;
+      popSub.textContent = sub;
+      popWater.textContent = water;
+      popHumidity.textContent = humidity;
+      popSeason.textContent = season;
+      popHangami.textContent = hangami;
+
+      overlay.classList.add('active');
+    }
+
+    function closePopup() {
+      overlay.classList.remove('active');
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', function(e) {
+        e.stopPropagation();
+        openPopup(this);
+      });
+    });
+
+    closeBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      closePopup();
+    });
+
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closePopup();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) closePopup();
+    });
+
+    popCard.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  })();
+</script>
+</body>
+</html>
